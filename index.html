@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mardochée Iboukoun Olaye — Développeur Full-Stack Web &amp; Mobile</title>
+<meta name="description" content="Portfolio de Mardochée Iboukoun Olaye, développeur Full-Stack basé à Parakou, Bénin — Laravel, Flutter, PHP/MySQL, REST APIs." />
+<meta name="theme-color" content="#0a0f0c" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  :root{
+    --bg:#0a0f0c;
+    --bg-soft:#0d1310;
+    --surface:#111815;
+    --surface-2:#141d18;
+    --line:rgba(237,244,238,.09);
+    --line-soft:rgba(237,244,238,.05);
+    --text:#eef2ee;
+    --muted:#93a29a;
+    --muted-2:#69766f;
+    --green:#33d17a;
+    --green-dim:#1d7a48;
+    --blue:#4da3ff;
+    --gold:#f2b134;
+    --red:#e15353;
+    --radius:14px;
+    --radius-lg:22px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --ease:cubic-bezier(.16,.8,.24,1);
+  }
+
+  html[data-theme="light"]{
+    --bg:#f7f8f5;
+    --bg-soft:#eef1eb;
+    --surface:#ffffff;
+    --surface-2:#f1f3ee;
+    --line:rgba(20,30,22,.10);
+    --line-soft:rgba(20,30,22,.06);
+    --text:#141a16;
+    --muted:#57635b;
+    --muted-2:#8a938c;
+    --green:#1a9e57;
+    --green-dim:#12703e;
+    --blue:#2170d8;
+    --gold:#b8791f;
+    --red:#c93f3f;
+  }
+  html[data-theme="light"] body{
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(26,158,87,.09), transparent 60%),
+      radial-gradient(700px 480px at 6% 10%, rgba(33,112,216,.07), transparent 55%),
+      var(--bg);
+  }
+  html{transition:background .35s ease;}
+  html[data-theme="light"] .btn-primary{color:#fff;}
+  html[data-theme="light"] .proj-tag-float{color:#fff;}
+  html[data-theme="light"] .status-chip,
+  html[data-theme="light"] .code-card,
+  html[data-theme="light"] .fact-card,
+  html[data-theme="light"] .trio-card,
+  html[data-theme="light"] .proj-card,
+  html[data-theme="light"] .contact-panel,
+  html[data-theme="light"] .stack-chip,
+  html[data-theme="light"] .concept-item{
+    box-shadow:0 8px 24px rgba(20,30,22,.05);
+  }
+  html[data-theme="light"] .code-card pre{color:var(--muted-2);}
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{background:var(--bg);}
+  body{
+    font-family:var(--font-body);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(51,209,122,.14), transparent 60%),
+      radial-gradient(700px 480px at 6% 10%, rgba(77,163,255,.10), transparent 55%),
+      var(--bg);
+  }
+  ::selection{background:var(--green);color:#06110a;}
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-mono);
+    font-size:.78rem;letter-spacing:.06em;
+    color:var(--green);
+    text-transform:none;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--green);display:inline-block;}
+
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;color:var(--text);}
+
+  section{padding:118px 0;position:relative;}
+  section + section{border-top:1px solid var(--line-soft);}
+
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:1.02rem;}
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    padding:20px 0;
+    transition:all .35s var(--ease);
+  }
+  header.nav.scrolled{
+    padding:12px 0;
+    background:rgba(10,15,12,.78);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .brand{
+    font-family:var(--font-mono);font-size:.98rem;font-weight:500;
+    color:var(--text);display:flex;align-items:center;gap:9px;
+  }
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
+  .nav-links{display:flex;gap:34px;}
+  .nav-links a{
+    font-size:.9rem;color:var(--muted);font-weight:500;position:relative;padding:4px 0;
+    transition:color .25s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--green);
+    transition:width .25s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .nav-cta{
+    font-family:var(--font-mono);font-size:.82rem;
+    padding:9px 18px;border:1px solid var(--line);border-radius:999px;
+    color:var(--text);transition:all .25s;white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--green);color:var(--green);}
+  .mob-toggle{display:none;font-size:1.3rem;color:var(--text);cursor:pointer;background:none;border:none;}
+
+  .theme-toggle{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:all .25s;font-size:.95rem;flex-shrink:0;
+  }
+  .theme-toggle:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);}
+  .theme-toggle .fa-sun{display:none;}
+  html[data-theme="light"] .theme-toggle .fa-sun{display:inline-block;}
+  html[data-theme="light"] .theme-toggle .fa-moon{display:none;}
+
+  /* ===== HERO ===== */
+  .hero{padding:186px 0 120px;border-top:none;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;}
+  .hero-kicker{
+    font-family:var(--font-mono);font-size:.82rem;color:var(--muted);
+    display:flex;align-items:center;gap:8px;margin-bottom:22px;letter-spacing:.02em;
+  }
+  .hero-kicker .pin{color:var(--green);}
+  .hero h1{
+    font-size:clamp(2.5rem,5.2vw,4.1rem);
+    line-height:1.06;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(100deg,var(--green),var(--blue) 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lead{
+    font-size:1.12rem;color:var(--muted);max-width:520px;margin-bottom:34px;
+  }
+  .hero .lead strong{color:var(--text);font-weight:600;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 24px;border-radius:10px;font-weight:600;font-size:.92rem;
+    transition:all .25s var(--ease);border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--green);color:#06150c;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(51,209,122,.25);}
+  .btn-ghost{border-color:var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);}
+
+  .hero-contacts{display:flex;flex-wrap:wrap;gap:22px;}
+  .hero-contacts a{
+    display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--muted);
+    font-family:var(--font-mono);transition:color .2s;
+  }
+  .hero-contacts a:hover{color:var(--green);}
+  .hero-contacts i{color:var(--green);}
+
+  /* Hero visual */
+  .hero-visual{position:relative;display:flex;justify-content:center;}
+  .photo-ring{
+    position:relative;width:250px;height:250px;border-radius:50%;
+    padding:5px;
+    background:conic-gradient(from 220deg, var(--green), var(--blue), var(--gold), var(--green));
+    animation:spin 9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .photo-ring .photo-inner{
+    width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg);
+    padding:5px;
+  }
+  .photo-ring img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;
+    filter:saturate(1.05) contrast(1.03);
+    animation:counterspin 9s linear infinite;
+  }
+  @keyframes counterspin{to{transform:rotate(-360deg);}}
+  .status-chip{
+    position:absolute;bottom:6px;right:18px;
+    background:var(--surface);border:1px solid var(--line);
+    padding:9px 15px 9px 12px;border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:.76rem;color:var(--text);
+    box-shadow:0 10px 26px rgba(0,0,0,.4);
+  }
+  .status-chip .blip{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .code-card{
+    position:absolute;top:-8px;left:-58px;
+    width:250px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 24px 50px rgba(0,0,0,.5);
+    overflow:hidden;
+    transform:rotate(-4deg);
+  }
+  .code-card .cc-head{
+    display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .code-card .cc-head span{width:9px;height:9px;border-radius:50%;background:#3a4640;}
+  .code-card .cc-head span:nth-child(1){background:#e2634f;}
+  .code-card .cc-head span:nth-child(2){background:#e8b64c;}
+  .code-card .cc-head span:nth-child(3){background:#3fb55f;}
+  .code-card pre{
+    padding:14px 15px;font-family:var(--font-mono);font-size:.68rem;line-height:1.75;
+    color:var(--muted);white-space:pre-wrap;
+  }
+  .code-card .k{color:var(--blue);}
+  .code-card .s{color:var(--gold);}
+  .code-card .p{color:var(--green);}
+
+  /* ===== TICKER ===== */
+  .ticker-strip{
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    padding:20px 0;overflow:hidden;background:var(--bg-soft);
+  }
+  .ticker-track{display:flex;gap:52px;white-space:nowrap;animation:ticker 26s linear infinite;width:max-content;}
+  .ticker-track span{
+    font-family:var(--font-mono);font-size:.85rem;color:var(--muted-2);
+    display:flex;align-items:center;gap:14px;
+  }
+  .ticker-track span i{color:var(--green);}
+  @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1.3fr .95fr;gap:56px;align-items:start;}
+  .about-text p{color:var(--muted);margin-bottom:16px;font-size:1.03rem;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .about-text .highlight{
+    margin-top:22px;padding:16px 18px;border-left:2px solid var(--green);
+    background:rgba(51,209,122,.06);border-radius:0 10px 10px 0;
+    color:var(--text);font-size:.96rem;
+  }
+  .fact-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:30px;
+  }
+  .fact-card h4{font-family:var(--font-mono);font-size:.78rem;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:20px;font-weight:600;}
+  .fact-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:.92rem;}
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row span:first-child{color:var(--muted-2);}
+  .fact-row span:last-child{color:var(--text);font-weight:500;text-align:right;}
+
+  /* ===== SKILLS ===== */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .bar-item{margin-bottom:22px;}
+  .bar-top{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.85rem;margin-bottom:9px;}
+  .bar-top .label{color:var(--text);}
+  .bar-top .pct{color:var(--green);}
+  .bar-track{height:6px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--line-soft);}
+  .bar-fill{
+    height:100%;border-radius:4px;width:0;
+    background:linear-gradient(90deg,var(--green),var(--blue));
+    transition:width 1.4s var(--ease);
+  }
+  .stack-cloud{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;}
+  .stack-chip{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 15px;border:1px solid var(--line);border-radius:999px;
+    font-size:.85rem;color:var(--muted);background:var(--surface);
+    transition:all .2s;
+  }
+  .stack-chip:hover{border-color:var(--green);color:var(--text);transform:translateY(-2px);}
+  .stack-chip i{color:var(--green);font-size:1rem;}
+
+  /* ===== EXPERIENCE ===== */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .t-item{position:relative;padding-bottom:46px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{position:absolute;left:-34px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--green);}
+  .t-item.current .t-dot{background:var(--green);box-shadow:0 0 12px var(--green);}
+  .t-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .t-head h3{font-size:1.15rem;}
+  .t-badge{
+    font-family:var(--font-mono);font-size:.72rem;color:var(--green);
+    background:rgba(51,209,122,.1);padding:4px 10px;border-radius:999px;
+    border:1px solid rgba(51,209,122,.25);
+  }
+  .t-org{font-size:.92rem;color:var(--blue);font-weight:500;margin-bottom:4px;}
+  .t-date{font-family:var(--font-mono);font-size:.8rem;color:var(--muted-2);margin-bottom:14px;}
+  .t-list{color:var(--muted);font-size:.95rem;}
+  .t-list li{position:relative;padding-left:20px;margin-bottom:7px;}
+  .t-list li::before{content:'→';position:absolute;left:0;color:var(--green);}
+
+  /* ===== PROJECTS ===== */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .35s var(--ease), border-color .35s;
+  }
+  .proj-card:hover{transform:translateY(-6px);border-color:rgba(51,209,122,.35);}
+  .proj-media{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--surface-2);}
+  .proj-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s var(--ease);}
+  .proj-card:hover .proj-media img{transform:scale(1.05);}
+  .proj-tag-float{
+    position:absolute;top:14px;left:14px;
+    font-family:var(--font-mono);font-size:.7rem;color:#06150c;
+    background:var(--green);padding:5px 11px;border-radius:999px;font-weight:600;
+  }
+  .proj-body{padding:26px 26px 28px;flex:1;display:flex;flex-direction:column;}
+  .proj-body h3{font-size:1.25rem;margin-bottom:10px;}
+  .proj-body > p{color:var(--muted);font-size:.92rem;margin-bottom:16px;}
+  .proj-feats{margin-bottom:18px;flex:1;}
+  .proj-feats li{
+    color:var(--muted);font-size:.87rem;padding-left:20px;position:relative;margin-bottom:6px;
+  }
+  .proj-feats li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+  .proj-tags span{
+    font-family:var(--font-mono);font-size:.72rem;color:var(--muted);
+    border:1px solid var(--line);padding:4px 10px;border-radius:6px;
+  }
+  .proj-links{display:flex;gap:12px;}
+  .proj-links a{
+    display:flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;
+    color:var(--text);padding:10px 0;
+    border-top:1px solid var(--line);flex:1;justify-content:center;
+  }
+  .proj-links{border-top:1px solid var(--line);margin-top:auto;}
+  .proj-links a{border-top:none;}
+  .proj-links a:first-child{color:var(--green);}
+  .proj-links a:hover{color:var(--blue);}
+
+  /* ===== CONCEPTS ===== */
+  .concepts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .concept-item{
+    display:flex;align-items:center;gap:12px;padding:16px 18px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    font-size:.88rem;color:var(--text);
+  }
+  .concept-item i{color:var(--green);font-size:1.05rem;width:20px;text-align:center;}
+
+  /* ===== FORMATION / LANGUES / ATOUTS ===== */
+  .trio-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:24px;}
+  .trio-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;}
+  .trio-card h4{font-family:var(--font-mono);font-size:.78rem;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:20px;}
+  .edu-item{margin-bottom:20px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item h5{font-size:.98rem;margin-bottom:4px;}
+  .edu-item .org{color:var(--blue);font-size:.85rem;margin-bottom:2px;}
+  .edu-item .dates{font-family:var(--font-mono);font-size:.78rem;color:var(--muted-2);}
+  .lang-row{margin-bottom:18px;}
+  .lang-row:last-child{margin-bottom:0;}
+  .lang-top{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:8px;}
+  .lang-top span:last-child{font-family:var(--font-mono);font-size:.75rem;color:var(--green);}
+  .atouts-list li{
+    display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted);margin-bottom:12px;
+  }
+  .atouts-list li:last-child{margin-bottom:0;}
+  .atouts-list i{color:var(--gold);font-size:.8rem;}
+
+  /* ===== CONTACT ===== */
+  .contact-panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-panel::before{
+    content:'';position:absolute;top:-40%;right:-15%;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle, rgba(51,209,122,.14), transparent 70%);
+  }
+  .contact-panel h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:16px;}
+  .contact-panel > div > p{color:var(--muted);margin-bottom:28px;max-width:440px;}
+  .contact-list{display:flex;flex-direction:column;gap:4px;}
+  .contact-list a{
+    display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;
+    transition:background .2s;font-size:.94rem;
+  }
+  .contact-list a:hover{background:var(--surface-2);}
+  .contact-list .ci{
+    width:38px;height:38px;border-radius:9px;background:rgba(51,209,122,.1);
+    display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0;
+  }
+  .contact-list .cl-label{color:var(--muted-2);font-size:.72rem;display:block;font-family:var(--font-mono);}
+  .contact-list .cl-value{color:var(--text);font-weight:500;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:40px 0;border-top:1px solid var(--line-soft);}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .flag-bar{display:flex;height:3px;width:46px;border-radius:3px;overflow:hidden;}
+  .flag-bar span{flex:1;}
+  .flag-bar span:nth-child(1){background:var(--green);}
+  .flag-bar span:nth-child(2){background:var(--gold);}
+  .flag-bar span:nth-child(3){background:var(--red);}
+  .footer-left{display:flex;align-items:center;gap:14px;}
+  .footer-left p{font-size:.85rem;color:var(--muted-2);}
+  .footer-socials{display:flex;gap:16px;}
+  .footer-socials a{color:var(--muted);font-size:1.05rem;transition:color .2s;}
+  .footer-socials a:hover{color:var(--green);}
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.show{opacity:1;transform:none;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{margin-top:60px;order:-1;}
+    .about-grid, .skills-wrap{grid-template-columns:1fr;gap:40px;}
+    .projects-grid{grid-template-columns:1fr;}
+    .concepts-grid{grid-template-columns:repeat(2,1fr);}
+    .trio-grid{grid-template-columns:1fr;}
+    .contact-panel{grid-template-columns:1fr;padding:36px;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;
+      background:var(--surface);flex-direction:column;justify-content:center;align-items:flex-start;
+      gap:26px;padding:0 40px;border-left:1px solid var(--line);
+      transform:translateX(100%);transition:transform .35s var(--ease);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-cta{display:none;}
+    .mob-toggle{display:block;}
+    section{padding:80px 0;}
+    .hero{padding-top:150px;}
+    .code-card{display:none;}
+    .concepts-grid{grid-template-columns:1fr 1fr;}
+    .contact-panel{padding:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="navHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="brand"><span class="dot"></span>mardoibk.dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#experience">Parcours</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème" title="Mode clair / sombre">
+        <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+      </button>
+      <a href="#contact" class="nav-cta">Discutons →</a>
+      <button class="mob-toggle" id="mobToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-kicker"><i class="fa-solid fa-location-dot pin"></i> Parakou, Bénin — disponible pour missions freelance &amp; alternance</div>
+        <h1>Je construis des produits <span class="accent">web &amp; mobiles</span> robustes, du schéma de base de données à l'écran.</h1>
+        <p class="lead">
+          <strong>Mardochée Iboukoun Olaye</strong> — développeur Full-Stack. Je conçois des APIs Laravel solides, des applications Flutter fluides et des interfaces pensées pour de vrais utilisateurs, avec une exigence particulière pour les solutions numériques africaines.
+        </p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-diagram-project"></i> Voir mes projets</a>
+          <a href="#contact" class="btn btn-ghost"><i class="fa-regular fa-paper-plane"></i> Me contacter</a>
+        </div>
+        <div class="hero-contacts">
+          <a href="mailto:mardoibk@gmail.com"><i class="fa-regular fa-envelope"></i> mardoibk@gmail.com</a>
+          <a href="tel:+22901622888" ><i class="fa-solid fa-phone"></i> +229 01 62 28 88 86</a>
+          <a href="https://github.com/mardoibkdev" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> github.com/mardoibkdev</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="code-card">
+          <div class="cc-head"><span></span><span></span><span></span></div>
+          <pre><span class="k">const</span> dev = {
+  name: <span class="s">"Mardochée Olaye"</span>,
+  base: <span class="s">"Parakou, BJ"</span>,
+  stack: [<span class="s">"Laravel"</span>, <span class="s">"Flutter"</span>,
+          <span class="s">"MySQL"</span>, <span class="s">"REST"</span>],
+  status: <span class="p">"available"</span>
+};</pre>
+        </div>
+        <div class="photo-ring">
+          <div class="photo-inner">
+            <img src="assets/profile.png" alt="Photo de Mardochée Iboukoun Olaye" />
+          </div>
+        </div>
+        <div class="status-chip"><span class="blip"></span> Ouvert aux opportunités</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-strip">
+    <div class="ticker-track" id="tickerTrack">
+      <span><i class="fa-solid fa-code"></i> LARAVEL</span>
+      <span><i class="fa-solid fa-code"></i> FLUTTER / DART</span>
+      <span><i class="fa-solid fa-code"></i> PHP &amp; MYSQL</span>
+      <span><i class="fa-solid fa-code"></i> REST APIs</span>
+      <span><i class="fa-solid fa-code"></i> JAVASCRIPT</span>
+      <span><i class="fa-solid fa-code"></i> BOOTSTRAP</span>
+      <span><i class="fa-solid fa-code"></i> ARCHITECTURE MVC</span>
+      <span><i class="fa-solid fa-code"></i> PWA</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">// à propos</div>
+        <h2>Un développeur qui aime finir ce qu'il commence.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Je conçois des solutions web et mobiles complètes : <strong>APIs REST en Laravel</strong>, <strong>applications Flutter</strong> multiplateformes et <strong>interfaces PHP/Bootstrap</strong> pensées pour être claires et rapides. Chaque projet part d'un besoin réel — un commerçant, une communauté, une équipe — et se termine par un outil que les gens utilisent vraiment.</p>
+          <p>Basé à <strong>Parakou, Bénin</strong>, je m'intéresse particulièrement aux solutions numériques adaptées au contexte africain : paiement mobile, usage hors connexion, interfaces légères et robustes.</p>
+          <div class="highlight"><i class="fa-solid fa-lightbulb"></i>&nbsp; En dehors des missions, je développe des projets personnels pour explorer de nouvelles architectures et rester à jour techniquement.</div>
+        </div>
+        <div class="fact-card reveal">
+          <h4>En bref</h4>
+          <div class="fact-row"><span>Localisation</span><span>Parakou, Bénin</span></div>
+          <div class="fact-row"><span>Focus</span><span>Laravel &amp; Flutter</span></div>
+          <div class="fact-row"><span>Formation</span><span>Systèmes Informatiques &amp; Logiciels</span></div>
+          <div class="fact-row"><span>Langues</span><span>Français, Anglais</span></div>
+          <div class="fact-row"><span>Statut</span><span>Stage en cours — Béthel Labs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">$ compétences</div>
+        <h2>Maîtrise technique</h2>
+        <p>Les technologies que j'utilise au quotidien, avec un niveau de confiance honnête sur chacune.</p>
+      </div>
+      <div class="skills-wrap">
+        <div class="reveal" id="barsCol">
+          <div class="bar-item">
+            <div class="bar-top"><span class="label">PHP / MySQL</span><span class="pct">87%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="87"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="label">HTML / CSS</span><span class="pct">85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="label">Laravel</span><span class="pct">80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="label">REST APIs</span><span class="pct">80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="label">Flutter / Dart</span><span class="pct">75%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
+          </div>
+          <div class="bar-item" style="margin-bottom:0;">
+            <div class="bar-top"><span class="label">JavaScript</span><span class="pct">68%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="68"></div></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="stack-cloud">
+            <span class="stack-chip"><i class="fa-brands fa-laravel"></i> Laravel</span>
+            <span class="stack-chip"><i class="fa-solid fa-mobile-screen-button"></i> Flutter</span>
+            <span class="stack-chip"><i class="fa-brands fa-php"></i> PHP</span>
+            <span class="stack-chip"><i class="fa-solid fa-database"></i> MySQL</span>
+            <span class="stack-chip"><i class="fa-brands fa-js"></i> JavaScript</span>
+            <span class="stack-chip"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+            <span class="stack-chip"><i class="fa-solid fa-server"></i> SQL Server</span>
+            <span class="stack-chip"><i class="fa-solid fa-database"></i> Oracle</span>
+            <span class="stack-chip"><i class="fa-solid fa-code"></i> VS Code</span>
+            <span class="stack-chip"><i class="fa-brands fa-android"></i> Android Studio</span>
+            <span class="stack-chip"><i class="fa-brands fa-git-alt"></i> Git</span>
+            <span class="stack-chip"><i class="fa-solid fa-paper-plane"></i> Postman</span>
+            <span class="stack-chip"><i class="fa-solid fa-server"></i> WAMP / XAMPP</span>
+            <span class="stack-chip"><i class="fa-brands fa-figma"></i> Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">// parcours</div>
+        <h2>Expériences</h2>
+        <p>Ce que j'ai livré en conditions réelles, mission après mission.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-item current reveal">
+          <div class="t-dot"></div>
+          <div class="t-head"><h3>Développeur Web &amp; Mobile — Stage</h3><span class="t-badge">En cours</span></div>
+          <div class="t-org">Béthel Labs · Parakou, Bénin</div>
+          <div class="t-date">Janvier 2026 → Présent</div>
+          <ul class="t-list">
+            <li>Développement d'APIs REST avec Laravel (auth, CRUD, rôles)</li>
+            <li>Application mobile e-commerce Flutter + backoffice PHP/Bootstrap</li>
+            <li>Conception et optimisation des schémas MySQL</li>
+            <li>Déploiement et maintenance des environnements de production</li>
+          </ul>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-head"><h3>Assistant Programmeur</h3></div>
+          <div class="t-org">IMOHTEP · Parakou, Bénin</div>
+          <div class="t-date">Février 2025 → Mai 2025</div>
+          <ul class="t-list">
+            <li>Développement de modules Laravel (routes, Blade, contrôleurs)</li>
+            <li>Participation à une application e-commerce Flutter/Dart</li>
+            <li>Mise à jour de la base de données MySQL &amp; correction de bugs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">&gt; projets</div>
+        <h2>Réalisations</h2>
+        <p>Quatre projets qui reflètent la même approche : une API propre derrière, une interface simple devant.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="proj-card reveal">
+          <div class="proj-media">
+            <span class="proj-tag-float">Flutter · PHP</span>
+            <img src="assets/project-bethel.jpg" alt="Béthel Shop — application e-commerce mobile" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <h3>Béthel Shop — E-commerce Mobile</h3>
+            <p>Marketplace mobile pour la vente de sandales, électroménager et parfums, avec backoffice complet.</p>
+            <ul class="proj-feats">
+              <li>API REST Laravel — auth JWT, gestion produits &amp; commandes</li>
+              <li>Dashboard admin PHP/Bootstrap — stocks, utilisateurs</li>
+              <li>Paiement mobile intégré · UI responsive</li>
+            </ul>
+            <div class="proj-tags"><span>Flutter/Dart</span><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST API</span></div>
+            <div class="proj-links">
+              <a href="https://github.com/mardoibkdev" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code source</a>
+              <a href="mailto:mardoibk@gmail.com?subject=Demande%20de%20d%C3%A9mo%20-%20B%C3%A9thel%20Shop"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demander l'APK</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal">
+          <div class="proj-media">
+            <span class="proj-tag-float">Laravel · PWA</span>
+            <img src="assets/project-tontines.jpg" alt="Gestion des Tontines — application PWA" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <h3>Gestion des Tontines — PWA</h3>
+            <p>Application de gestion des cotisations et tours de paiement pour groupes de tontine.</p>
+            <ul class="proj-feats">
+              <li>Gestion des membres, cotisations &amp; tours de paiement</li>
+              <li>Architecture MVC Laravel — API interne, middlewares, rôles</li>
+              <li>Tableau de bord : soldes, historique, rapports exportables</li>
+              <li>Progressive Web App — utilisable hors connexion</li>
+            </ul>
+            <div class="proj-tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>PWA</span><span>JavaScript</span></div>
+            <div class="proj-links">
+              <a href="https://github.com/mardoibkdev/tontine_app" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code source</a>
+              <a href="mailto:mardoibk@gmail.com?subject=Demande%20de%20d%C3%A9mo%20-%20Tontines"><i class="fa-solid fa-arrow-up-right-from-square"></i> Voir la démo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal">
+          <div class="proj-media">
+            <span class="proj-tag-float">PHP · MySQL</span>
+            <img src="assets/project-barrestau.jpg" alt="Gestion Bar-Restaurant" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <h3>Gestion Bar-Restaurant</h3>
+            <p>Outil de caisse et de gestion des stocks en temps réel pour un point de vente.</p>
+            <ul class="proj-feats">
+              <li>Gestion produits, stocks &amp; transactions en temps réel</li>
+              <li>Solde journalier automatique &amp; historique filtrable</li>
+              <li>Interface caisse rapide pour le personnel</li>
+            </ul>
+            <div class="proj-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Bootstrap</span></div>
+            <div class="proj-links">
+              <a href="https://github.com/mardoibkdev" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code source</a>
+              <a href="mailto:mardoibk@gmail.com?subject=Demande%20de%20d%C3%A9mo%20-%20Bar%20Restaurant"><i class="fa-solid fa-arrow-up-right-from-square"></i> Voir la démo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal">
+          <div class="proj-media">
+            <span class="proj-tag-float">PHP · API</span>
+            <img src="assets/project-temoignages.jpg" alt="Plateforme de Témoignages Chrétiens" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <h3>Plateforme de Témoignages Chrétiens</h3>
+            <p>Espace communautaire de partage de témoignages, avec modération et API dédiée.</p>
+            <ul class="proj-feats">
+              <li>Soumission &amp; modération de témoignages d'église</li>
+              <li>API JSON — lecture, création, suppression de contenu</li>
+              <li>Interface publique épurée &amp; backoffice admin</li>
+            </ul>
+            <div class="proj-tags"><span>PHP</span><span>MySQL</span><span>API JSON</span><span>HTML/CSS</span></div>
+            <div class="proj-links">
+              <a href="https://github.com/mardoibkdev/Temoignage" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code source</a>
+              <a href="mailto:mardoibk@gmail.com?subject=Demande%20de%20d%C3%A9mo%20-%20T%C3%A9moignages"><i class="fa-solid fa-arrow-up-right-from-square"></i> Voir la démo</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="section-head reveal" style="margin-top:70px;margin-bottom:26px;">
+        <div class="eyebrow">architecture &amp; concepts</div>
+        <h2 style="font-size:1.4rem;">Ce que j'applique dans chaque projet</h2>
+      </div>
+      <div class="concepts-grid reveal">
+        <div class="concept-item"><i class="fa-solid fa-diagram-project"></i> Architecture MVC</div>
+        <div class="concept-item"><i class="fa-solid fa-plug"></i> REST APIs</div>
+        <div class="concept-item"><i class="fa-solid fa-lock"></i> Auth JWT / Sessions</div>
+        <div class="concept-item"><i class="fa-solid fa-rotate"></i> CRUD avancé</div>
+        <div class="concept-item"><i class="fa-solid fa-mobile-screen"></i> Responsive design</div>
+        <div class="concept-item"><i class="fa-solid fa-bolt"></i> Progressive Web App</div>
+        <div class="concept-item"><i class="fa-solid fa-users-gear"></i> Gestion des rôles</div>
+        <div class="concept-item"><i class="fa-solid fa-sitemap"></i> Modélisation BDD</div>
+        <div class="concept-item"><i class="fa-solid fa-cloud-arrow-up"></i> Déploiement production</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION / LANGUES / ATOUTS -->
+  <section id="formation">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">// formation &amp; profil</div>
+        <h2>Parcours académique et savoir-être</h2>
+      </div>
+      <div class="trio-grid">
+        <div class="trio-card reveal">
+          <h4>Formation</h4>
+          <div class="edu-item">
+            <h5>Licence — Systèmes Informatiques &amp; Logiciels</h5>
+            <div class="org">Les Cours Sonou · Parakou</div>
+            <div class="dates">Sept. 2024 – Juin 2025</div>
+          </div>
+          <div class="edu-item">
+            <h5>Baccalauréat Scientifique</h5>
+            <div class="org">Nigerian Intl School · Parakou</div>
+            <div class="dates">Sept. 2021 – Juin 2022</div>
+          </div>
+        </div>
+
+        <div class="trio-card reveal">
+          <h4>Langues</h4>
+          <div class="lang-row">
+            <div class="lang-top"><span>Français</span><span>B2 · Courant</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="80" style="width:80%;"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><span>Anglais</span><span>B2 · EF SET 57/100</span></div>
+            <div class="bar-track"><div class="bar-fill" data-w="57" style="width:57%;"></div></div>
+          </div>
+        </div>
+
+        <div class="trio-card reveal">
+          <h4>Atouts</h4>
+          <ul class="atouts-list">
+            <li><i class="fa-solid fa-diamond"></i> Sens de l'écoute</li>
+            <li><i class="fa-solid fa-diamond"></i> Adaptabilité</li>
+            <li><i class="fa-solid fa-diamond"></i> Communication</li>
+            <li><i class="fa-solid fa-diamond"></i> Créativité</li>
+            <li><i class="fa-solid fa-diamond"></i> Autonomie</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div>
+          <div class="eyebrow">// contact</div>
+          <h2>Un projet en tête ? Parlons-en.</h2>
+          <p>Que ce soit pour une mission freelance, un stage ou simplement échanger sur une idée technique, je réponds rapidement.</p>
+          <a href="mailto:mardoibk@gmail.com" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Écrire un email</a>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:mardoibk@gmail.com">
+            <span class="ci"><i class="fa-regular fa-envelope"></i></span>
+            <span><span class="cl-label">EMAIL</span><span class="cl-value">mardoibk@gmail.com</span></span>
+          </a>
+          <a href="tel:+22901622888">
+            <span class="ci"><i class="fa-solid fa-phone"></i></span>
+            <span><span class="cl-label">TÉLÉPHONE</span><span class="cl-value">+229 01 62 28 88 86</span></span>
+          </a>
+          <a href="https://github.com/mardoibkdev" target="_blank" rel="noopener">
+            <span class="ci"><i class="fa-brands fa-github"></i></span>
+            <span><span class="cl-label">GITHUB</span><span class="cl-value">github.com/mardoibkdev</span></span>
+          </a>
+          <a href="https://www.linkedin.com/in/mardochée-iboukoun-olaye-94b641394" target="_blank" rel="noopener">
+            <span class="ci"><i class="fa-brands fa-linkedin-in"></i></span>
+            <span><span class="cl-label">LINKEDIN</span><span class="cl-value">linkedin.com/in/mardochée-iboukoun-olaye</span></span>
+          </a>
+          <a href="#top">
+            <span class="ci"><i class="fa-solid fa-location-dot"></i></span>
+            <span><span class="cl-label">LOCALISATION</span><span class="cl-value">Parakou, Bénin</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-left">
+      <div class="flag-bar"><span></span><span></span><span></span></div>
+      <p>&copy; <span id="year"></span> Mardochée Iboukoun Olaye — Conçu &amp; développé à Parakou, Bénin.</p>
+    </div>
+    <div class="footer-socials">
+      <a href="mailto:mardoibk@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      <a href="https://github.com/mardoibkdev" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/mardochée-iboukoun-olaye-94b641394" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // theme toggle (persists choice, defaults to system preference)
+  const rootEl = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  if (savedTheme) {
+    rootEl.setAttribute('data-theme', savedTheme);
+  } else if (systemPrefersLight) {
+    rootEl.setAttribute('data-theme', 'light');
+  }
+  themeToggle.addEventListener('click', () => {
+    const isLight = rootEl.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    if (next === 'dark') {
+      rootEl.removeAttribute('data-theme');
+    } else {
+      rootEl.setAttribute('data-theme', 'light');
+    }
+    localStorage.setItem('portfolio-theme', next);
+  });
+
+  // nav scroll state
+  const navHeader = document.getElementById('navHeader');
+  window.addEventListener('scroll', () => {
+    navHeader.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile nav
+  const mobToggle = document.getElementById('mobToggle');
+  const navLinks = document.getElementById('navLinks');
+  mobToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ticker duplicate for seamless loop
+  const track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  // reveal + skill bars on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const barFills = document.querySelectorAll('.bar-fill[data-w]');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        if (entry.target.id === 'barsCol' || entry.target.contains?.(document.querySelector('.bar-fill'))) {
+          barFills.forEach(f => { f.style.width = f.dataset.w + '%'; });
+        }
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => io.observe(el));
+
+  // fallback: ensure bars animate even if observer misses due to nested structure
+  const barsSection = document.getElementById('skills');
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        barFills.forEach(f => { f.style.width = f.dataset.w + '%'; });
+        barIo.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  barIo.observe(barsSection);
+</script>
+
+</body>
+</html>
